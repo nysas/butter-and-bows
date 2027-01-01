@@ -12,6 +12,7 @@ import WaterPage from './components/WaterPage'
 import BirthdaysPage from './components/BirthdaysPage'
 import BirthdayBanner from './components/BirthdayBanner'
 import SkincarePage from './components/SkincarePage'
+import ExpensesPage from './components/ExpensesPage'
 import { health, level, totalXp } from './game'
 import { waterMl } from './water'
 import { PROFILE, dayKey, useStored } from './store'
@@ -32,6 +33,7 @@ export default function App() {
   const [quests, setQuests] = useStored('quests', [])
   const [sessions, setSessions] = useStored('sessions', [])
   const [birthdays, setBirthdays] = useStored('birthdays', [])
+  const [expenses, setExpenses] = useStored('expenses', [])
   const [levelUp, setLevelUp] = useState(null)
   const [page, setPage] = useState(() => window.location.hash.slice(1) || 'home')
 
@@ -43,7 +45,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays', 'skincare'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -51,7 +53,7 @@ export default function App() {
 
   const record = history[dayKey()] || {}
   const progress = HABITS.filter((h) => isDone(h, record)).length / HABITS.length
-  const lv = level(history, journal, quests, sessions, birthdays)
+  const lv = level(history, journal, quests, sessions, birthdays, expenses)
   const hour = new Date().getHours()
   const sleepy = hour >= 22 || hour < 6
 
@@ -69,7 +71,9 @@ export default function App() {
   return (
     <div className="app">
       <Glitter />
-      {page === 'skincare' ? (
+      {page === 'expenses' ? (
+        <ExpensesPage onHome={() => go('home')} expenses={expenses} setExpenses={setExpenses} />
+      ) : page === 'skincare' ? (
         <SkincarePage onHome={() => go('home')} history={history} setHistory={setHistory} />
       ) : page === 'birthdays' ? (
         <BirthdaysPage onHome={() => go('home')} birthdays={birthdays} setBirthdays={setBirthdays} />
@@ -93,7 +97,7 @@ export default function App() {
           <Marquee />
           <main className="home-grid">
             <HabitCards history={history} setHistory={setHistory} />
-            <Stats water={waterMl(record)} birthdays={birthdays} />
+            <Stats water={waterMl(record)} birthdays={birthdays} expenses={expenses} />
             <GoodThing journal={journal} setJournal={setJournal} />
             <PetsCorner progress={progress} sleepy={sleepy} />
             <LevelSelect onOpen={go} />

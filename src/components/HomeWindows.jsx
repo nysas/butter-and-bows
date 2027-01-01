@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Sprite, Win } from './Pixel'
-import { PROFILE, dayKey, useStored } from '../store'
+import { PROFILE, dayKey } from '../store'
 import { nextOccurrence } from '../birthdays'
 
 function soonest(birthdays) {
@@ -13,8 +13,7 @@ function soonest(birthdays) {
   return best
 }
 
-export function Stats({ water, birthdays }) {
-  const [expenses] = useStored('expenses', [])
+export function Stats({ water, birthdays, expenses }) {
   const spent = expenses.filter((e) => e.date === dayKey()).reduce((sum, e) => sum + e.amount, 0)
   const bday = soonest(birthdays)
   const waterPct = Math.min(Math.round((water / PROFILE.waterGoalMl) * 100), 100)

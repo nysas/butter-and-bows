@@ -30,16 +30,16 @@ export function totalXp(history, journal, quests = [], birthdays = []) {
   return xp + wishXp(birthdays)
 }
 
-// Days with a focus session, a finished quest or a birthday wish count towards the streak too.
-function workDaySet(quests, sessions, birthdays) {
-  const set = new Set([...sessions.map((s) => s.date), ...wishDays(birthdays)])
+// Days with a focus session, a finished quest, a birthday wish or a logged spend count towards the streak too.
+function activityDays(quests, sessions, birthdays, expenses) {
+  const set = new Set([...sessions.map((s) => s.date), ...wishDays(birthdays), ...expenses.map((e) => e.date)])
   for (const q of quests) if (q.done && q.doneOn) set.add(q.doneOn)
   return set
 }
 
 // Level = current day streak. Logging anything counts; a missed day resets it.
-export function level(history, journal, quests = [], sessions = [], birthdays = []) {
-  const workDays = workDaySet(quests, sessions, birthdays)
+export function level(history, journal, quests = [], sessions = [], birthdays = [], expenses = []) {
+  const workDays = activityDays(quests, sessions, birthdays, expenses)
   const isActive = (day) => active({ ...history[day], __day: day }, journal[day], workDays)
   const today = dayKey()
   let day = isActive(today) ? today : shiftDay(today, -1)
