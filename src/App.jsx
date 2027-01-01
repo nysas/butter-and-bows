@@ -22,6 +22,7 @@ import PeriodPage from './components/PeriodPage'
 import ClosetPage from './components/ClosetPage'
 import ReadingPage from './components/ReadingPage'
 import VisionPage from './components/VisionPage'
+import GoodThingsPage from './components/GoodThingsPage'
 import { LookContext } from './components/Pixel'
 import { ReminderBanner, ReminderPopup } from './components/ReminderAlerts'
 import { health, level, totalXp } from './game'
@@ -74,9 +75,8 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer', 'period', 'closet', 'reading', 'vision'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer', 'period', 'closet', 'reading', 'vision', 'journal'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -108,7 +108,9 @@ export default function App() {
     <LookContext.Provider value={look}>
     <div className="app">
       <Glitter />
-      {page === 'vision' ? (
+      {page === 'journal' ? (
+        <GoodThingsPage onHome={() => go('home')} journal={journal} />
+      ) : page === 'vision' ? (
         <VisionPage onHome={() => go('home')} vision={vision} setVision={setVision} />
       ) : page === 'reading' ? (
         <ReadingPage onHome={() => go('home')} history={history} setHistory={setHistory} books={books} setBooks={setBooks} />
