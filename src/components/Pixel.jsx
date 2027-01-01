@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom'
+
 // Pixel-art building blocks: sprites drawn from text maps, and retro windows.
 
 const PALETTE = {
@@ -122,4 +124,9 @@ export function Win({ title, tone = 'pink', className = '', extra, children }) {
       </div>
     </section>
   )
+}
+
+// Popups and toasts render at the page root so no window can paint over them.
+export function Portal({ children }) {
+  return createPortal(children, document.body)
 }

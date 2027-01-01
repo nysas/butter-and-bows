@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Sprite, Win } from './Pixel'
+import { Portal, Sprite, Win } from './Pixel'
 import { PROFILE, dayKey } from '../store'
 import { nextOccurrence } from '../birthdays'
 
@@ -136,6 +136,7 @@ export function LevelSelect({ onOpen }) {
           </motion.button>
         ))}
       </div>
+      <Portal>
       <AnimatePresence>
         {toast && (
           <motion.div key={toast.id} className="toast px-border" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}>
@@ -143,6 +144,7 @@ export function LevelSelect({ onOpen }) {
           </motion.div>
         )}
       </AnimatePresence>
+      </Portal>
     </Win>
   )
 }

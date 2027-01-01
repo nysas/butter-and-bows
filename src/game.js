@@ -1,6 +1,7 @@
 import { PROFILE, dayKey, shiftDay } from './store'
 import { waterMl } from './water'
 import { wishDays, wishXp } from './birthdays'
+import { MEAL_XP, filledSlots } from './meals'
 
 // Water: +5 XP per 250 ml (so +2 for 100 ml, +10 for 500 ml).
 export const XP = { habit: 20, per250ml: 5, journal: 10 }
@@ -8,7 +9,12 @@ const CHECK_HABITS = ['skinAM', 'skinPM', 'reading', 'exercise']
 
 function dayXp(record = {}, note) {
   const ticked = CHECK_HABITS.filter((id) => record[id]).length
-  return ticked * XP.habit + Math.round((waterMl(record) / 250) * XP.per250ml) + (note?.text ? XP.journal : 0)
+  return (
+    ticked * XP.habit +
+    Math.round((waterMl(record) / 250) * XP.per250ml) +
+    (note?.text ? XP.journal : 0) +
+    filledSlots(record) * MEAL_XP
+  )
 }
 
 function active(record = {}, note, workDays) {
@@ -16,6 +22,7 @@ function active(record = {}, note, workDays) {
     waterMl(record) > 0 ||
     CHECK_HABITS.some((id) => record[id]) ||
     Boolean(record.hairOil) ||
+    filledSlots(record) > 0 ||
     Boolean(note?.text) ||
     workDays.has(record.__day)
   )
