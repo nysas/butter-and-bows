@@ -19,11 +19,14 @@ import ExercisePage from './components/ExercisePage'
 import RemindersPage from './components/RemindersPage'
 import CryometerPage from './components/CryometerPage'
 import PeriodPage from './components/PeriodPage'
+import ClosetPage from './components/ClosetPage'
+import { LookContext } from './components/Pixel'
 import { ReminderBanner, ReminderPopup } from './components/ReminderAlerts'
 import { health, level, totalXp } from './game'
 import { waterMl } from './water'
 import { dueReminders, isDueNow, useReminderTicker } from './reminders'
 import { periodHeadsUp } from './period'
+import { effectiveLook, unlockedAt } from './unlocks'
 import { PROFILE, dayKey, useStored } from './store'
 
 function Marquee() {
@@ -56,6 +59,7 @@ export default function App() {
   const [todos, setTodos] = useStored('todos', [])
   const [reminders, setReminders] = useStored('reminders', [])
   const [periods, setPeriods] = useStored('periods', [])
+  const [closet, setCloset] = useStored('closet', {})
   const [now, setNow] = useState(() => new Date())
   const [levelUp, setLevelUp] = useState(null)
   const [page, setPage] = useState(() => window.location.hash.slice(1) || 'home')
@@ -68,7 +72,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer', 'period'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer', 'period', 'closet'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -81,6 +85,7 @@ export default function App() {
   const record = history[dayKey()] || {}
   const progress = HABITS.filter((h) => isDone(h, record)).length / HABITS.length
   const lv = level(history, journal, quests, sessions, birthdays, expenses, todos)
+  const look = effectiveLook(closet, lv)
   const hour = new Date().getHours()
   const sleepy = hour >= 22 || hour < 6
 
@@ -96,9 +101,12 @@ export default function App() {
   }, [levelUp])
 
   return (
+    <LookContext.Provider value={look}>
     <div className="app">
       <Glitter />
-      {page === 'period' ? (
+      {page === 'closet' ? (
+        <ClosetPage onHome={() => go('home')} level={lv} closet={closet} setCloset={setCloset} look={look} />
+      ) : page === 'period' ? (
         <PeriodPage onHome={() => go('home')} periods={periods} setPeriods={setPeriods} />
       ) : page === 'cryometer' ? (
         <CryometerPage onHome={() => go('home')} />
@@ -134,7 +142,7 @@ export default function App() {
           <PeriodBanner daysUntil={periodHeadsUp(periods)} onOpen={() => go('period')} />
           <BirthdayBanner birthdays={birthdays} setBirthdays={setBirthdays} onOpen={() => go('birthdays')} />
           <FocusBadge onOpen={() => go('work')} />
-          <StartScreen sleepy={sleepy} />
+          <StartScreen sleepy={sleepy} sky={look.sky.id} extraKoi={look.koi} />
           <Marquee />
           <main className="home-grid">
             <HabitCards history={history} setHistory={setHistory} />
@@ -156,10 +164,14 @@ export default function App() {
               <p>LEVEL UP!</p>
               <b>LV {String(levelUp).padStart(2, '0')}</b>
               <span>{levelUp === 1 ? 'day 1 of your streak. slayy 💅' : `${levelUp} days in a row. slayy 💅`}</span>
+              {unlockedAt(levelUp).map((item) => (
+                <span key={item.id} className="new-unlock">✨ NEW in your closet: {item.name}</span>
+              ))}
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
+    </LookContext.Provider>
   )
 }

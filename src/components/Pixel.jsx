@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react'
 import { createPortal } from 'react-dom'
 
 // Pixel-art building blocks: sprites drawn from text maps, and retro windows.
@@ -83,14 +84,31 @@ const SLEEPY = {
   dog: { 2: 'DDLLLLLLLLDD...', 3: 'DDLEELLEELDD...' },
 }
 
-export function Sprite({ name, scale = 4, mood, koiColor = '#f59a6b', className = '' }) {
+// Closet unlocks (outfit, pet accessories) restyle every sprite through this context.
+export const LookContext = createContext({})
+
+const VARIANTS = {
+  leopard: (rows) => rows.map((r, y) => (y >= 13 && y <= 15 ? [...r].map((ch, x) => (ch === 'P' && (x + y) % 3 === 0 ? 'K' : ch)).join('') : r)),
+  crown: (rows, name) => (name === 'girl'
+    ? ['...Y.Y.Y.Y......', '...YYYYYYY......', ...rows.slice(2)]
+    : ['...Y.Y.Y.......', '...YYYYY.......', ...rows]),
+  bluebow: (rows) => rows.map((r, y) => (y === 1 ? '.OCX....XCO....' : r)),
+  bandana: (rows) => rows.map((r, y) => (y === 5 ? '..LNNNNNNL...L.' : r)),
+  shades: (rows) => rows.map((r, y) => (y === 2 ? 'DDLGGLLGGLDD...' : r)),
+}
+
+export function Sprite({ name, scale = 4, mood, koiColor = '#f59a6b', koiSpots, className = '', look }) {
+  const ctx = useContext(LookContext)
+  const style = look ?? ctx[{ girl: 'outfit', cat: 'cat', dog: 'dog' }[name]]
+  const palette = { ...PALETTE, ...style?.palette, ...(name === 'koi' && koiSpots ? { W: koiSpots } : {}) }
   let rows = MAPS[name]
   if (mood === 'sleepy' && SLEEPY[name]) rows = rows.map((r, i) => SLEEPY[name][i] ?? r)
+  if (style?.variant) rows = VARIANTS[style.variant](rows, name)
   const width = Math.max(...rows.map((r) => r.length))
   const rects = []
   rows.forEach((row, y) =>
     [...row].forEach((ch, x) => {
-      const fill = ch === 'R' ? koiColor : PALETTE[ch]
+      const fill = ch === 'R' ? koiColor : palette[ch]
       if (fill) rects.push(<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={fill} />)
     }),
   )

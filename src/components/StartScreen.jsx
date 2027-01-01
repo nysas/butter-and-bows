@@ -15,7 +15,7 @@ const KOI = [
   { color: '#e3bf4c', top: '34%', speed: 19, delay: -12 },
 ]
 
-export default function StartScreen({ sleepy }) {
+export default function StartScreen({ sleepy, sky = 'classic', extraKoi = [] }) {
   const [now, setNow] = useState(new Date())
   const [ripples, setRipples] = useState([])
 
@@ -36,7 +36,8 @@ export default function StartScreen({ sleepy }) {
   const mood = sleepy ? 'sleepy' : undefined
 
   return (
-    <section className="start px-border">
+    <section className={`start px-border sky-${sky}`}>
+      <span className="sky-deco-layer" aria-hidden="true" />
       <span className="px-cloud" style={{ top: 22, left: '6%' }} aria-hidden="true" />
       <span className="px-cloud small" style={{ top: 56, right: '10%', animationDelay: '-6s' }} aria-hidden="true" />
       <span className="px-star" style={{ top: 18, right: '28%' }} aria-hidden="true">✦</span>
@@ -55,6 +56,11 @@ export default function StartScreen({ sleepy }) {
         {KOI.map((k, i) => (
           <div key={i} className="px-koi" style={{ top: k.top, animationDuration: `${k.speed}s`, animationDelay: `${k.delay}s` }}>
             <Sprite name="koi" scale={3} koiColor={k.color} />
+          </div>
+        ))}
+        {extraKoi.map((k, i) => (
+          <div key={k.id} className="px-koi" style={{ top: `${26 + i * 16}%`, animationDuration: `${13 + i * 3}s`, animationDelay: `${-3 - i * 4}s` }}>
+            <Sprite name="koi" scale={3} koiColor={k.color} koiSpots={k.spots} />
           </div>
         ))}
         {ripples.map((r) => <span key={r.id} className="px-ripple" style={{ left: r.x, top: r.y }} />)}

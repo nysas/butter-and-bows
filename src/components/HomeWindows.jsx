@@ -108,6 +108,7 @@ export const PAGES = [
   { id: 'birthdays', label: 'Birthdays', icon: '🎂', tone: 'pink' },
   { id: 'journal', label: 'Good things', icon: '💌', tone: 'latte' },
   { id: 'period', label: 'Period', icon: '🩸', tone: 'pink' },
+  { id: 'closet', label: 'Closet', icon: '👗', tone: 'butter' },
 ]
 
 export function LevelSelect({ onOpen }) {
