@@ -21,6 +21,7 @@ import CryometerPage from './components/CryometerPage'
 import PeriodPage from './components/PeriodPage'
 import ClosetPage from './components/ClosetPage'
 import ReadingPage from './components/ReadingPage'
+import VisionPage from './components/VisionPage'
 import { LookContext } from './components/Pixel'
 import { ReminderBanner, ReminderPopup } from './components/ReminderAlerts'
 import { health, level, totalXp } from './game'
@@ -62,6 +63,7 @@ export default function App() {
   const [periods, setPeriods] = useStored('periods', [])
   const [closet, setCloset] = useStored('closet', {})
   const [books, setBooks] = useStored('books', [])
+  const [vision, setVision] = useStored('vision', { dreams: [], stickers: [], quotes: [] })
   const [now, setNow] = useState(() => new Date())
   const [levelUp, setLevelUp] = useState(null)
   const [page, setPage] = useState(() => window.location.hash.slice(1) || 'home')
@@ -74,7 +76,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer', 'period', 'closet', 'reading'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer', 'period', 'closet', 'reading', 'vision'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -86,7 +88,7 @@ export default function App() {
 
   const record = history[dayKey()] || {}
   const progress = HABITS.filter((h) => isDone(h, record)).length / HABITS.length
-  const lv = level(history, journal, quests, sessions, birthdays, expenses, todos)
+  const lv = level(history, journal, quests, sessions, birthdays, expenses, todos, vision)
   const look = effectiveLook(closet, lv)
   const hour = new Date().getHours()
   const sleepy = hour >= 22 || hour < 6
@@ -106,7 +108,9 @@ export default function App() {
     <LookContext.Provider value={look}>
     <div className="app">
       <Glitter />
-      {page === 'reading' ? (
+      {page === 'vision' ? (
+        <VisionPage onHome={() => go('home')} vision={vision} setVision={setVision} />
+      ) : page === 'reading' ? (
         <ReadingPage onHome={() => go('home')} history={history} setHistory={setHistory} books={books} setBooks={setBooks} />
       ) : page === 'closet' ? (
         <ClosetPage onHome={() => go('home')} level={lv} closet={closet} setCloset={setCloset} look={look} />
@@ -141,7 +145,7 @@ export default function App() {
         />
       ) : (
         <>
-          <Hud level={lv} xp={totalXp(history, journal, quests, birthdays, todos, books)} health={health(record)} />
+          <Hud level={lv} xp={totalXp(history, journal, quests, birthdays, todos, books, vision)} health={health(record)} />
           <ReminderBanner pending={pendingToday} setReminders={setReminders} onOpen={() => go('reminders')} />
           <PeriodBanner daysUntil={periodHeadsUp(periods)} onOpen={() => go('period')} />
           <BirthdayBanner birthdays={birthdays} setBirthdays={setBirthdays} onOpen={() => go('birthdays')} />

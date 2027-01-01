@@ -1114,7 +1114,40 @@ section:first-of-type > .bday-sec { margin-top: 0; }
 .spine { flex: 0 0 34px; border: none; box-shadow: 0 0 0 3px var(--brown); writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; padding: 6px 0; font-family: var(--pixel); font-size: .72rem; overflow: hidden; }
 .spine span { max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* ---------- vision board ---------- */
+.vision-page { position: relative; z-index: 1; }
+.map-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; overflow: hidden; }
+.tray-sticker { border: none; background: #fff; font-size: 1.4rem; width: 42px; height: 42px; box-shadow: 0 0 0 2px var(--brown); }
+.tray .fav-form { width: 100%; margin-top: 4px; }
+.dream-map {
+  --edge: var(--brown); position: relative; height: 520px; overflow: hidden; touch-action: none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .25) 0 30px, transparent 31px),
+    radial-gradient(circle at 75% 65%, rgba(255, 255, 255, .2) 0 40px, transparent 41px),
+    repeating-linear-gradient(90deg, #b5d98e 0 12px, #a3cc78 12px 24px);
+}
+.map-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-path polyline { fill: none; stroke: var(--cream); stroke-width: 6px; stroke-dasharray: 8 8; vector-effect: non-scaling-stroke; }
+.map-castle { position: absolute; top: 10px; right: 14px; font-size: 2.4rem; animation: hop 2s steps(2) infinite; }
+.map-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-weight: 800; text-align: center; padding: 20px; }
+.map-item { position: absolute; translate: -50% -50%; cursor: grab; user-select: none; touch-action: none; transform: rotate(var(--tilt)); }
+.map-item.dragging { cursor: grabbing; z-index: 20; filter: drop-shadow(4px 6px 0 rgba(59, 36, 24, .25)); }
+.map-dream { z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dream-node { width: 52px; height: 52px; display: grid; place-items: center; font-size: 1.6rem; background: #fff; box-shadow: 0 0 0 4px var(--brown); }
+.map-dream.done .dream-node { background: var(--butter); }
+.map-dream.next .dream-node { background: var(--pink); animation: hop .9s steps(2) infinite; }
+.dream-label { font-family: var(--pixel); font-size: .75rem; background: #fff; padding: 1px 6px; box-shadow: 0 0 0 2px var(--brown); white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.dream-steps { position: absolute; top: -8px; right: -12px; font-family: var(--pixel); font-size: .65rem; background: var(--pink-deep); color: #fff; padding: 0 4px; }
+.map-sticker { font-size: 1.9rem; z-index: 3; }
+.map-quote { z-index: 4; }
+.quote-note { display: block; max-width: 150px; padding: 8px 10px; font-family: var(--pixel); font-size: .85rem; line-height: 1.25; box-shadow: 0 0 0 2px rgba(0, 0, 0, .12), 3px 3px 0 rgba(0, 0, 0, .12); }
+.item-x { position: absolute; top: -10px; right: -10px; width: 22px; height: 22px; border: none; background: #e0607e; color: #fff; font-size: .7rem; padding: 0; z-index: 2; }
+.map-girl { position: absolute; translate: -50% calc(-100% - 26px); z-index: 6; pointer-events: none; }
+.dream-sheet .dream-true { width: 100%; margin: 6px 0 0; }
+
 @media (max-width: 560px) {
+  .dream-map { height: 460px; }
   .sticker-week { gap: 4px; }
   .sticker-day { margin: 4px 0; }
   .start { height: 430px; }
