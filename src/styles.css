@@ -689,6 +689,68 @@ section:first-of-type > .bday-sec { margin-top: 0; }
 .form-error { margin: 0; color: #c9566f; font-size: .8rem; font-weight: 700; }
 .link-btn.danger { color: #c9566f; margin-right: auto; }
 
+/* ---------- skincare ---------- */
+.skin-page { position: relative; z-index: 1; }
+.skin-grid { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) {
+  .skin-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+}
+.time-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.vanity-stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+.vanity-stage .xp-pop { top: 10px; right: 18%; }
+.mirror-frame {
+  padding: 10px; background: var(--butter);
+  border-radius: 110px 110px 12px 12px;
+  box-shadow: 0 0 0 5px var(--brown), 8px 8px 0 5px rgba(139, 94, 60, .18);
+}
+.mirror-frame.pm { background: var(--latte); }
+.mirror {
+  position: relative; width: 200px; height: 220px; overflow: hidden;
+  border-radius: 100px 100px 6px 6px;
+  background: linear-gradient(180deg, #e8f3fb, #fdf2f6);
+  box-shadow: inset 0 0 0 4px var(--brown);
+}
+.pm .mirror { background: linear-gradient(180deg, #cfd8ef, #f4dce6); }
+.mirror-shine { position: absolute; top: 24px; left: 30px; width: 12px; height: 70px; background: rgba(255, 255, 255, .75); transform: rotate(18deg); z-index: 3; }
+.mirror-girl { position: absolute; bottom: -34px; left: 50%; translate: -50% 0; }
+.mirror-girl .sprite { animation: hop 1.6s steps(2) infinite; }
+.mirror-girl.using .sprite { animation: rub .25s steps(2) 5; }
+@keyframes rub { 50% { transform: translateX(4px) rotate(2deg); } }
+.mirror-effect { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.mirror-effect span { position: absolute; top: 55%; font-size: 1.3rem; animation: float-up 1.2s steps(6) forwards; }
+@keyframes float-up { from { transform: translateY(0) scale(.6); opacity: 1; } to { transform: translateY(-90px) scale(1.1); opacity: 0; } }
+.mirror-glow { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-size: 1.3rem; color: var(--butter-deep); z-index: 4; animation: twinkle 1s steps(2) infinite; }
+.mirror-caption { font-family: var(--pixel); font-weight: 700; margin: 14px 0 6px; text-align: center; min-height: 1.4em; }
+
+.vanity-shelf { margin-top: 8px; }
+.bottle-row { display: flex; justify-content: center; align-items: flex-end; gap: 12px; flex-wrap: wrap; padding: 0 4px; }
+.shelf-plank { height: 12px; background: var(--brown); box-shadow: inset 0 -4px 0 #6b4529; margin-top: -2px; }
+.bottle-btn { border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; width: 74px; }
+.bottle-cap { width: 22px; height: 12px; background: var(--brown); }
+.bottle-body {
+  position: relative; width: 46px; height: 56px; display: grid; place-items: center;
+  box-shadow: 0 0 0 4px var(--brown);
+}
+.bottle-body::after { content: ''; position: absolute; left: 6px; top: 6px; width: 6px; height: 22px; background: rgba(255, 255, 255, .7); }
+.bottle-icon { font-size: 1.4rem; }
+.bottle-check {
+  position: absolute; top: -10px; right: -12px; width: 22px; height: 22px; display: grid; place-items: center;
+  background: var(--pink-deep); color: #fff; font-family: var(--pixel); font-weight: 700; box-shadow: 0 0 0 3px var(--brown);
+}
+.bottle-name { margin: 10px 0 8px; font-family: var(--pixel); font-size: .8rem; background: #fff; padding: 1px 6px; box-shadow: 0 0 0 2px var(--brown); white-space: nowrap; }
+.bottle-btn.used .bottle-body { background-image: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .55)); }
+.bottle-btn.used .bottle-icon { opacity: .4; filter: grayscale(1); }
+.bottle-btn.used .bottle-name { background: var(--pink); }
+
+.oil-body { display: flex; align-items: center; gap: 18px; }
+.oil-bottle { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; }
+.oil-dropper { width: 14px; height: 22px; background: var(--pink-deep); box-shadow: 0 0 0 3px var(--brown); }
+.oil-glass { position: relative; width: 54px; height: 70px; margin-top: 3px; background: rgba(255, 255, 255, .6); box-shadow: 0 0 0 4px var(--brown); overflow: hidden; }
+.oil-liquid { position: absolute; left: 0; right: 0; bottom: 0; height: 80%; background: repeating-linear-gradient(0deg, #e9b949 0 8px, #f3cf5f 8px 16px); transition: height .6s steps(4); }
+.oil-bottle.full .oil-liquid { height: 35%; }
+.oil-text p { margin: 0 0 6px; font-weight: 800; font-size: .9rem; }
+.oil-text .oil-last { font-weight: 700; font-size: .8rem; color: var(--brown); margin-bottom: 10px; }
+
 @media (max-width: 560px) {
   .start { height: 430px; }
   .px-pond { width: 76%; bottom: 100px; height: 70px; }

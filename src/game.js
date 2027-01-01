@@ -15,6 +15,7 @@ function active(record = {}, note, workDays) {
   return (
     waterMl(record) > 0 ||
     CHECK_HABITS.some((id) => record[id]) ||
+    Boolean(record.hairOil) ||
     Boolean(note?.text) ||
     workDays.has(record.__day)
   )

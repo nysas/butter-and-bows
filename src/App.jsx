@@ -11,6 +11,7 @@ import FocusBadge from './components/FocusBadge'
 import WaterPage from './components/WaterPage'
 import BirthdaysPage from './components/BirthdaysPage'
 import BirthdayBanner from './components/BirthdayBanner'
+import SkincarePage from './components/SkincarePage'
 import { health, level, totalXp } from './game'
 import { waterMl } from './water'
 import { PROFILE, dayKey, useStored } from './store'
@@ -42,7 +43,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -68,7 +69,9 @@ export default function App() {
   return (
     <div className="app">
       <Glitter />
-      {page === 'birthdays' ? (
+      {page === 'skincare' ? (
+        <SkincarePage onHome={() => go('home')} history={history} setHistory={setHistory} />
+      ) : page === 'birthdays' ? (
         <BirthdaysPage onHome={() => go('home')} birthdays={birthdays} setBirthdays={setBirthdays} />
       ) : page === 'water' ? (
         <WaterPage onHome={() => go('home')} history={history} setHistory={setHistory} />

@@ -5,6 +5,7 @@ import { XpPop } from './Effects'
 import { XP } from '../game'
 import { PROFILE, dayKey, shiftDay } from '../store'
 import { DRINK_SIZES, addDrink, fmtMl, undoDrink, waterMl } from '../water'
+import { homeKeyToTime, setRoutine } from '../skincare'
 
 export const HABITS = [
   { id: 'water', label: 'Water', icon: '💧', tone: 'blue', kind: 'count' },
@@ -50,7 +51,9 @@ export default function HabitCards({ history, setHistory }) {
 
   function tap(habit) {
     const next = !record[habit.id]
-    update(habit.id, next)
+    const time = homeKeyToTime(habit.id)
+    if (time) setRoutine(setHistory, time, next)
+    else update(habit.id, next)
     if (next) pop(habit.id, XP.habit)
   }
 
