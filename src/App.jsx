@@ -7,7 +7,10 @@ import HabitCards, { HABITS, isDone } from './components/HabitCards'
 import GoodThing from './components/GoodThing'
 import { LevelSelect, PetsCorner, Stats } from './components/HomeWindows'
 import WorkPage from './components/Work'
+import FocusBadge from './components/FocusBadge'
+import WaterPage from './components/WaterPage'
 import { health, level, totalXp } from './game'
+import { waterMl } from './water'
 import { PROFILE, dayKey, useStored } from './store'
 
 function Marquee() {
@@ -36,7 +39,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (id !== 'home' && id !== 'work') return false
+    if (!['home', 'work', 'water'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -62,7 +65,9 @@ export default function App() {
   return (
     <div className="app">
       <Glitter />
-      {page === 'work' ? (
+      {page === 'water' ? (
+        <WaterPage onHome={() => go('home')} history={history} setHistory={setHistory} />
+      ) : page === 'work' ? (
         <WorkPage
           onHome={() => go('home')}
           setHistory={setHistory}
@@ -74,11 +79,12 @@ export default function App() {
       ) : (
         <>
           <Hud level={lv} xp={totalXp(history, journal, quests)} health={health(record)} />
+          <FocusBadge onOpen={() => go('work')} />
           <StartScreen sleepy={sleepy} />
           <Marquee />
           <main className="home-grid">
             <HabitCards history={history} setHistory={setHistory} />
-            <Stats water={record.water || 0} />
+            <Stats water={waterMl(record)} />
             <GoodThing journal={journal} setJournal={setJournal} />
             <PetsCorner progress={progress} sleepy={sleepy} />
             <LevelSelect onOpen={go} />

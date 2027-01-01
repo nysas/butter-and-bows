@@ -152,6 +152,22 @@ h1, h2 { margin: 0; font-family: var(--pixel); font-weight: 700; }
 .heart { color: var(--pink-deep); font-size: 1.2rem; animation: beat 1.2s steps(2) infinite; }
 @keyframes beat { 50% { transform: scale(1.25); } }
 
+.focus-badge {
+  --edge: var(--pink-deep);
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  border: none;
+  background: var(--cream);
+  font-family: var(--pixel);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--brown);
+  padding: 8px 14px;
+  animation: hop 1.2s steps(2) infinite;
+}
+
 /* ---------- start screen ---------- */
 .start {
   --edge: var(--brown);
@@ -315,9 +331,13 @@ h1, h2 { margin: 0; font-family: var(--pixel); font-weight: 700; }
 .px-check.on { background: var(--deep); animation: hop .3s steps(2) 2; }
 .habit-label { font-family: var(--pixel); font-weight: 700; font-size: 1rem; }
 .habit-sub { font-size: .75rem; font-weight: 700; color: var(--brown); }
-.glasses { display: flex; gap: 3px; }
-.glasses i { width: 9px; height: 12px; background: #fff; box-shadow: 0 0 0 2px var(--blue-deep); }
-.glasses i.on { background: var(--blue-deep); }
+.mini-water { width: 100%; height: 8px; }
+.drink-btns { display: flex; gap: 5px; margin-top: 2px; }
+.drink-btns button {
+  flex: 1; border: none; background: var(--blue); font-family: var(--pixel); font-size: .72rem; padding: 3px 0;
+  box-shadow: 0 0 0 2px var(--blue-deep);
+}
+.drink-btns button:active { background: var(--blue-deep); color: #fff; }
 .week-dots { display: flex; gap: 3px; margin-top: auto; }
 .week-dots i { width: 7px; height: 7px; background: var(--pink); }
 .week-dots i.on { background: var(--deep); }
@@ -517,6 +537,83 @@ h1, h2 { margin: 0; font-family: var(--pixel); font-weight: 700; }
 .modal-title { margin: 0; font-family: var(--pixel); font-weight: 700; font-size: 1.6rem; color: var(--pink-deep); }
 .modal-sprites { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin: 12px 0 4px; }
 .modal p { font-weight: 800; }
+
+/* ---------- water page ---------- */
+.water-page { position: relative; z-index: 1; }
+.water-grid { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) {
+  .water-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+}
+.jar-amount { position: relative; text-align: center; margin-bottom: 6px; }
+.jar-amount b { display: block; font-family: var(--pixel); font-size: 2.6rem; color: var(--brown); line-height: 1; }
+.jar-amount span { font-weight: 800; font-size: .9rem; }
+.jar-amount .xp-pop { top: 0; right: 20%; }
+
+.jar-stage { position: relative; height: 330px; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 8px; }
+.jar {
+  --edge: var(--brown);
+  position: relative;
+  width: 180px;
+  height: 250px;
+  background: rgba(255, 255, 255, .7);
+  overflow: hidden;
+  z-index: 1;
+}
+.jar::after { content: ''; position: absolute; top: 14px; left: 12px; width: 10px; height: 60%; background: rgba(255, 255, 255, .7); z-index: 4; }
+.jar-lid {
+  position: absolute; bottom: 270px; left: 50%; width: 200px; height: 20px; translate: -50% 0; z-index: 2;
+  background: repeating-linear-gradient(90deg, var(--butter) 0 10px, #f3dc8a 10px 20px);
+  box-shadow: 0 0 0 4px var(--brown);
+}
+.jar-straw {
+  position: absolute; bottom: 30px; left: calc(50% + 30px); width: 14px; height: 300px; z-index: 0;
+  background: repeating-linear-gradient(0deg, var(--pink-deep) 0 12px, #fff 12px 24px);
+  box-shadow: 0 0 0 3px var(--brown);
+  transform: rotate(9deg); transform-origin: bottom;
+}
+.jar-water {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(0deg, #8fc3ea 0 10px, #a9d2f0 10px 20px);
+  transition: height .8s steps(8);
+  z-index: 1;
+}
+.jar-wave {
+  position: absolute; left: 0; right: 0; top: -8px; height: 8px;
+  background: repeating-linear-gradient(90deg, #a9d2f0 0 10px, transparent 10px 20px);
+  animation: wave .6s steps(2) infinite;
+}
+@keyframes wave { 50% { transform: translateX(10px); } }
+.ice { position: absolute; width: 26px; height: 26px; background: rgba(255, 255, 255, .85); box-shadow: 0 0 0 3px #bfe0f7; animation: hop 1.4s steps(2) infinite; }
+.jar-bubble { position: absolute; bottom: 20px; width: 8px; height: 8px; border: 2px solid #fff; animation: bubble 1s steps(6) forwards; }
+@keyframes bubble { to { transform: translateY(-120px); opacity: 0; } }
+.boba-row { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; justify-content: space-between; z-index: 2; }
+.boba-row i { width: 14px; height: 14px; background: #5a3a26; box-shadow: inset -3px -3px 0 #3b2418; animation: hop 2s steps(2) infinite; }
+.jar-marks { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.jar-marks span { position: absolute; right: 8px; font-family: var(--pixel); font-size: .75rem; color: var(--brown); border-bottom: 3px solid rgba(139, 94, 60, .35); padding: 0 2px; }
+
+.cup-row { display: flex; justify-content: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+.cup-btn {
+  --edge: var(--blue-deep);
+  border: none; background: #fff; width: 96px; padding: 10px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.cup-btn:active { background: var(--blue); }
+.cup-icon { font-size: 1.8rem; }
+.cup-size { font-family: var(--pixel); font-weight: 700; }
+.undo-drink { display: block; margin: 10px auto 0; }
+
+.streak-big { margin: 0 0 14px; font-weight: 800; }
+.streak-big b { font-family: var(--pixel); font-size: 2.4rem; color: var(--pink-deep); margin-right: 4px; }
+.streak-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.streak-day { display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--pixel); font-size: .8rem; }
+.streak-day i { width: 100%; aspect-ratio: 1; background: #fff; box-shadow: 0 0 0 3px var(--butter-deep); display: grid; place-items: center; font-style: normal; font-size: 1rem; }
+.streak-day.on i { background: var(--blue); box-shadow: 0 0 0 3px var(--blue-deep); }
+.streak-day.today span { background: var(--pink-deep); color: #fff; padding: 0 4px; }
+
+.party-pets { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin: 12px 0; }
+.dance { animation: dance .4s steps(2) infinite; }
+.party-pets .dance:nth-child(2) { animation-delay: .2s; }
+@keyframes dance { 0% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
 
 @media (max-width: 560px) {
   .start { height: 430px; }

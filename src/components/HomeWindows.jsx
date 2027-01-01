@@ -22,7 +22,7 @@ export function Stats({ water }) {
   const [expenses] = useStored('expenses', [])
   const spent = expenses.filter((e) => e.date === dayKey()).reduce((sum, e) => sum + e.amount, 0)
   const bday = nextBirthday(birthdays)
-  const waterPct = Math.min(Math.round((water / PROFILE.waterGoal) * 100), 100)
+  const waterPct = Math.min(Math.round((water / PROFILE.waterGoalMl) * 100), 100)
 
   return (
     <Win title="STATS" tone="blue" className="stats">

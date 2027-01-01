@@ -4,6 +4,7 @@ import { Sprite, Win } from './Pixel'
 import { XpPop } from './Effects'
 import { playJingle } from '../sound'
 import { dayKey, shiftDay, useStored } from '../store'
+import { addDrink } from '../water'
 
 const FOCUS_CHOICES = [15, 25, 45, 60]
 const BREAK_CHOICES = [5, 10, 15]
@@ -196,7 +197,7 @@ function overdueClass(q) {
 /* ---------------- focus desk ---------------- */
 
 const BREAK_IDEAS = [
-  { id: 'water', text: 'Drink some water 💧', action: 'log a glass' },
+  { id: 'water', text: 'Drink some water 💧' },
   { id: 'eyes', text: 'Rest your eyes 👀 look at something far away for 20 seconds' },
   { id: 'snack', text: 'Grab a snack or take a little walk 🍓' },
 ]
@@ -259,7 +260,7 @@ function FocusDesk({ timer, setTimer, quests, focusMins, setFocusMins, onLogGlas
           disabled={glassLogged}
           onClick={() => { onLogGlass(); setGlassLogged(true) }}
         >
-          {glassLogged ? 'glass logged ✓' : '💧 log a glass'}
+          {glassLogged ? '250 ml logged ✓' : '💧 log 250 ml'}
         </button>
       )}
 
@@ -338,8 +339,7 @@ export default function WorkPage({ onHome, setHistory, quests, setQuests, sessio
   }
 
   function logGlass() {
-    const today = dayKey()
-    setHistory((h) => ({ ...h, [today]: { ...(h[today] || {}), water: ((h[today] || {}).water || 0) + 1 } }))
+    addDrink(setHistory, 250)
   }
 
   // Watches for a round finishing (even after the tab was in the background) or a stop request.

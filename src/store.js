@@ -40,7 +40,7 @@ export function useStored(key, fallback) {
 
 export const PROFILE = {
   name: 'Nysa',
-  waterGoal: 8,
+  waterGoalMl: 3000,
   currency: '₹',
   word: 'slayy',
 }

@@ -1,16 +1,18 @@
 import { PROFILE, dayKey, shiftDay } from './store'
+import { waterMl } from './water'
 
-export const XP = { habit: 20, glass: 5, journal: 10 }
+// Water: +5 XP per 250 ml (so +2 for 100 ml, +10 for 500 ml).
+export const XP = { habit: 20, per250ml: 5, journal: 10 }
 const CHECK_HABITS = ['skinAM', 'skinPM', 'reading', 'exercise']
 
 function dayXp(record = {}, note) {
   const ticked = CHECK_HABITS.filter((id) => record[id]).length
-  return ticked * XP.habit + (record.water || 0) * XP.glass + (note?.text ? XP.journal : 0)
+  return ticked * XP.habit + Math.round((waterMl(record) / 250) * XP.per250ml) + (note?.text ? XP.journal : 0)
 }
 
 function active(record = {}, note, workDays) {
   return (
-    (record.water || 0) > 0 ||
+    waterMl(record) > 0 ||
     CHECK_HABITS.some((id) => record[id]) ||
     Boolean(note?.text) ||
     workDays.has(record.__day)
@@ -49,6 +51,6 @@ export function level(history, journal, quests = [], sessions = []) {
 
 // Today's self-care: water 40%, skincare AM 20%, skincare PM 20%, exercise 20%.
 export function health(record = {}) {
-  const water = Math.min((record.water || 0) / PROFILE.waterGoal, 1)
+  const water = Math.min(waterMl(record) / PROFILE.waterGoalMl, 1)
   return Math.round(water * 40 + (record.skinAM ? 20 : 0) + (record.skinPM ? 20 : 0) + (record.exercise ? 20 : 0))
 }
