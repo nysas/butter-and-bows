@@ -16,8 +16,11 @@ import ExpensesPage from './components/ExpensesPage'
 import MealsPage from './components/MealsPage'
 import TodoPage from './components/TodoPage'
 import ExercisePage from './components/ExercisePage'
+import RemindersPage from './components/RemindersPage'
+import { ReminderBanner, ReminderPopup } from './components/ReminderAlerts'
 import { health, level, totalXp } from './game'
 import { waterMl } from './water'
+import { dueReminders, isDueNow, useReminderTicker } from './reminders'
 import { PROFILE, dayKey, useStored } from './store'
 
 function Marquee() {
@@ -38,6 +41,8 @@ export default function App() {
   const [birthdays, setBirthdays] = useStored('birthdays', [])
   const [expenses, setExpenses] = useStored('expenses', [])
   const [todos, setTodos] = useStored('todos', [])
+  const [reminders, setReminders] = useStored('reminders', [])
+  const [now, setNow] = useState(() => new Date())
   const [levelUp, setLevelUp] = useState(null)
   const [page, setPage] = useState(() => window.location.hash.slice(1) || 'home')
 
@@ -49,11 +54,15 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
   }
+
+  useReminderTicker(reminders, setReminders, setNow)
+  const ringing = dueReminders(reminders, now)
+  const pendingToday = reminders.filter((r) => isDueNow(r, now))
 
   const record = history[dayKey()] || {}
   const progress = HABITS.filter((h) => isDone(h, record)).length / HABITS.length
@@ -75,7 +84,9 @@ export default function App() {
   return (
     <div className="app">
       <Glitter />
-      {page === 'exercise' ? (
+      {page === 'reminders' ? (
+        <RemindersPage onHome={() => go('home')} reminders={reminders} setReminders={setReminders} />
+      ) : page === 'exercise' ? (
         <ExercisePage onHome={() => go('home')} history={history} setHistory={setHistory} />
       ) : page === 'todo' ? (
         <TodoPage onHome={() => go('home')} todos={todos} setTodos={setTodos} />
@@ -101,6 +112,7 @@ export default function App() {
       ) : (
         <>
           <Hud level={lv} xp={totalXp(history, journal, quests, birthdays, todos)} health={health(record)} />
+          <ReminderBanner pending={pendingToday} setReminders={setReminders} onOpen={() => go('reminders')} />
           <BirthdayBanner birthdays={birthdays} setBirthdays={setBirthdays} onOpen={() => go('birthdays')} />
           <FocusBadge onOpen={() => go('work')} />
           <StartScreen sleepy={sleepy} />
@@ -114,6 +126,8 @@ export default function App() {
           </main>
         </>
       )}
+
+      <ReminderPopup due={ringing} setReminders={setReminders} />
 
       <AnimatePresence>
         {levelUp && (

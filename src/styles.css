@@ -931,6 +931,47 @@ section:first-of-type > .bday-sec { margin-top: 0; }
 .sticker-month i.on { background: var(--pink); box-shadow: 0 0 0 2px var(--pink-deep); font-size: .95rem; }
 .sticker-month i.today { outline: 3px solid var(--brown); outline-offset: 1px; }
 
+/* ---------- reminders ---------- */
+.reminders-page { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+.notify-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.notify-note { margin: 0; font-size: .78rem; font-weight: 700; color: var(--brown); }
+.alarms { list-style: none; margin: 0; padding: 0 2px; display: flex; flex-direction: column; gap: 14px; }
+.alarm { --edge: var(--brown); background: #fff; display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+.alarm.off { opacity: .55; }
+.alarm-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; border: none; background: none; padding: 0; text-align: left; }
+.alarm-clock {
+  position: relative; flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--butter); box-shadow: 0 0 0 4px var(--brown); display: grid; place-items: center;
+  font-family: var(--pixel); font-weight: 700; font-size: .85rem; margin-top: 6px;
+}
+.alarm-clock::before, .alarm-clock::after { content: ''; position: absolute; top: -9px; width: 14px; height: 10px; background: var(--brown); }
+.alarm-clock::before { left: 2px; transform: rotate(-20deg); }
+.alarm-clock::after { right: 2px; transform: rotate(20deg); }
+.alarm-clock.ringing { animation: ring .14s steps(2) infinite; background: var(--pink); }
+@keyframes ring { 50% { transform: rotate(12deg); } }
+.alarm-clock.big { width: 90px; height: 90px; font-size: 1.2rem; margin: 10px auto 6px; }
+.alarm-clock.mini { width: 22px; height: 22px; margin: 0; box-shadow: 0 0 0 3px var(--brown); }
+.alarm-clock.mini::before, .alarm-clock.mini::after { width: 7px; height: 5px; top: -5px; }
+.alarm-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.alarm-text b { font-size: 1rem; overflow-wrap: anywhere; }
+.alarm-text small { font-size: .78rem; font-weight: 700; color: var(--brown); }
+.px-switch { flex: 0 0 auto; position: relative; width: 46px; height: 24px; border: none; padding: 0; background: #ddd; box-shadow: 0 0 0 3px var(--brown); }
+.px-switch span { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: #fff; box-shadow: 0 0 0 2px var(--brown); transition: left .15s steps(2); }
+.px-switch.on { background: var(--pink-deep); }
+.px-switch.on span { left: 25px; }
+.dials { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 6px 0; }
+.dial { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dial-btn { border: none; background: var(--pink); width: 56px; height: 28px; font-size: .9rem; box-shadow: 0 0 0 3px var(--brown); }
+.dial-btn:active { background: var(--pink-deep); color: #fff; }
+.dial-value { font-family: var(--pixel); font-weight: 700; font-size: 2.2rem; background: #fff; width: 72px; text-align: center; box-shadow: 0 0 0 3px var(--brown); margin: 4px 0; }
+.dial-label { font-family: var(--pixel); font-size: .7rem; color: var(--brown); }
+.dial-colon { font-family: var(--pixel); font-weight: 700; font-size: 2.2rem; margin-bottom: 18px; }
+.emoji-grid.small { grid-template-columns: repeat(6, 1fr); }
+.reminder-pop { text-align: center; }
+.reminder-banner { background: var(--pink); --edge: var(--pink-deep); }
+.banner-link { border: none; background: none; padding: 0; text-align: left; font-size: .9rem; }
+.banner-link small { font-weight: 700; color: var(--brown); }
+
 @media (max-width: 560px) {
   .sticker-week { gap: 4px; }
   .sticker-day { margin: 4px 0; }
