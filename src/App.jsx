@@ -9,6 +9,8 @@ import { LevelSelect, PetsCorner, Stats } from './components/HomeWindows'
 import WorkPage from './components/Work'
 import FocusBadge from './components/FocusBadge'
 import WaterPage from './components/WaterPage'
+import BirthdaysPage from './components/BirthdaysPage'
+import BirthdayBanner from './components/BirthdayBanner'
 import { health, level, totalXp } from './game'
 import { waterMl } from './water'
 import { PROFILE, dayKey, useStored } from './store'
@@ -28,6 +30,7 @@ export default function App() {
   const [celebrated, setCelebrated] = useStored('celebratedLevel', 0)
   const [quests, setQuests] = useStored('quests', [])
   const [sessions, setSessions] = useStored('sessions', [])
+  const [birthdays, setBirthdays] = useStored('birthdays', [])
   const [levelUp, setLevelUp] = useState(null)
   const [page, setPage] = useState(() => window.location.hash.slice(1) || 'home')
 
@@ -39,7 +42,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -47,7 +50,7 @@ export default function App() {
 
   const record = history[dayKey()] || {}
   const progress = HABITS.filter((h) => isDone(h, record)).length / HABITS.length
-  const lv = level(history, journal, quests, sessions)
+  const lv = level(history, journal, quests, sessions, birthdays)
   const hour = new Date().getHours()
   const sleepy = hour >= 22 || hour < 6
 
@@ -65,7 +68,9 @@ export default function App() {
   return (
     <div className="app">
       <Glitter />
-      {page === 'water' ? (
+      {page === 'birthdays' ? (
+        <BirthdaysPage onHome={() => go('home')} birthdays={birthdays} setBirthdays={setBirthdays} />
+      ) : page === 'water' ? (
         <WaterPage onHome={() => go('home')} history={history} setHistory={setHistory} />
       ) : page === 'work' ? (
         <WorkPage
@@ -78,13 +83,14 @@ export default function App() {
         />
       ) : (
         <>
-          <Hud level={lv} xp={totalXp(history, journal, quests)} health={health(record)} />
+          <Hud level={lv} xp={totalXp(history, journal, quests, birthdays)} health={health(record)} />
+          <BirthdayBanner birthdays={birthdays} setBirthdays={setBirthdays} onOpen={() => go('birthdays')} />
           <FocusBadge onOpen={() => go('work')} />
           <StartScreen sleepy={sleepy} />
           <Marquee />
           <main className="home-grid">
             <HabitCards history={history} setHistory={setHistory} />
-            <Stats water={waterMl(record)} />
+            <Stats water={waterMl(record)} birthdays={birthdays} />
             <GoodThing journal={journal} setJournal={setJournal} />
             <PetsCorner progress={progress} sleepy={sleepy} />
             <LevelSelect onOpen={go} />

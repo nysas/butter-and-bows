@@ -1,5 +1,6 @@
 import { PROFILE, dayKey, shiftDay } from './store'
 import { waterMl } from './water'
+import { wishDays, wishXp } from './birthdays'
 
 // Water: +5 XP per 250 ml (so +2 for 100 ml, +10 for 500 ml).
 export const XP = { habit: 20, per250ml: 5, journal: 10 }
@@ -20,24 +21,24 @@ function active(record = {}, note, workDays) {
 }
 
 // Quests award the XP chosen for them once they're ticked done.
-export function totalXp(history, journal, quests = []) {
+export function totalXp(history, journal, quests = [], birthdays = []) {
   const days = new Set([...Object.keys(history), ...Object.keys(journal)])
   let xp = 0
   for (const d of days) xp += dayXp(history[d], journal[d])
   for (const q of quests) if (q.done) xp += q.xp
-  return xp
+  return xp + wishXp(birthdays)
 }
 
-// Days with a focus session or a finished quest count towards the streak too.
-function workDaySet(quests, sessions) {
-  const set = new Set(sessions.map((s) => s.date))
+// Days with a focus session, a finished quest or a birthday wish count towards the streak too.
+function workDaySet(quests, sessions, birthdays) {
+  const set = new Set([...sessions.map((s) => s.date), ...wishDays(birthdays)])
   for (const q of quests) if (q.done && q.doneOn) set.add(q.doneOn)
   return set
 }
 
 // Level = current day streak. Logging anything counts; a missed day resets it.
-export function level(history, journal, quests = [], sessions = []) {
-  const workDays = workDaySet(quests, sessions)
+export function level(history, journal, quests = [], sessions = [], birthdays = []) {
+  const workDays = workDaySet(quests, sessions, birthdays)
   const isActive = (day) => active({ ...history[day], __day: day }, journal[day], workDays)
   const today = dayKey()
   let day = isActive(today) ? today : shiftDay(today, -1)

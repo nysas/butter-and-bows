@@ -2,26 +2,21 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Sprite, Win } from './Pixel'
 import { PROFILE, dayKey, useStored } from '../store'
+import { nextOccurrence } from '../birthdays'
 
-function nextBirthday(birthdays) {
-  const now = new Date()
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+function soonest(birthdays) {
   let best = null
-  for (const b of birthdays) {
-    const [, m, d] = b.date.split('-').map(Number)
-    let when = new Date(today.getFullYear(), m - 1, d)
-    if (when < today) when = new Date(today.getFullYear() + 1, m - 1, d)
-    const days = Math.round((when - today) / 86_400_000)
-    if (!best || days < best.days) best = { name: b.name, days }
+  for (const p of birthdays) {
+    const { days } = nextOccurrence(p)
+    if (!best || days < best.days) best = { name: p.name, days }
   }
   return best
 }
 
-export function Stats({ water }) {
-  const [birthdays] = useStored('birthdays', [])
+export function Stats({ water, birthdays }) {
   const [expenses] = useStored('expenses', [])
   const spent = expenses.filter((e) => e.date === dayKey()).reduce((sum, e) => sum + e.amount, 0)
-  const bday = nextBirthday(birthdays)
+  const bday = soonest(birthdays)
   const waterPct = Math.min(Math.round((water / PROFILE.waterGoalMl) * 100), 100)
 
   return (
