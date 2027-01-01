@@ -14,6 +14,7 @@ import BirthdayBanner from './components/BirthdayBanner'
 import SkincarePage from './components/SkincarePage'
 import ExpensesPage from './components/ExpensesPage'
 import MealsPage from './components/MealsPage'
+import TodoPage from './components/TodoPage'
 import { health, level, totalXp } from './game'
 import { waterMl } from './water'
 import { PROFILE, dayKey, useStored } from './store'
@@ -35,6 +36,7 @@ export default function App() {
   const [sessions, setSessions] = useStored('sessions', [])
   const [birthdays, setBirthdays] = useStored('birthdays', [])
   const [expenses, setExpenses] = useStored('expenses', [])
+  const [todos, setTodos] = useStored('todos', [])
   const [levelUp, setLevelUp] = useState(null)
   const [page, setPage] = useState(() => window.location.hash.slice(1) || 'home')
 
@@ -46,7 +48,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -54,7 +56,7 @@ export default function App() {
 
   const record = history[dayKey()] || {}
   const progress = HABITS.filter((h) => isDone(h, record)).length / HABITS.length
-  const lv = level(history, journal, quests, sessions, birthdays, expenses)
+  const lv = level(history, journal, quests, sessions, birthdays, expenses, todos)
   const hour = new Date().getHours()
   const sleepy = hour >= 22 || hour < 6
 
@@ -72,7 +74,9 @@ export default function App() {
   return (
     <div className="app">
       <Glitter />
-      {page === 'meals' ? (
+      {page === 'todo' ? (
+        <TodoPage onHome={() => go('home')} todos={todos} setTodos={setTodos} />
+      ) : page === 'meals' ? (
         <MealsPage onHome={() => go('home')} history={history} setHistory={setHistory} />
       ) : page === 'expenses' ? (
         <ExpensesPage onHome={() => go('home')} expenses={expenses} setExpenses={setExpenses} />
@@ -93,7 +97,7 @@ export default function App() {
         />
       ) : (
         <>
-          <Hud level={lv} xp={totalXp(history, journal, quests, birthdays)} health={health(record)} />
+          <Hud level={lv} xp={totalXp(history, journal, quests, birthdays, todos)} health={health(record)} />
           <BirthdayBanner birthdays={birthdays} setBirthdays={setBirthdays} onOpen={() => go('birthdays')} />
           <FocusBadge onOpen={() => go('work')} />
           <StartScreen sleepy={sleepy} />

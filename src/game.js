@@ -2,6 +2,7 @@ import { PROFILE, dayKey, shiftDay } from './store'
 import { waterMl } from './water'
 import { wishDays, wishXp } from './birthdays'
 import { MEAL_XP, filledSlots } from './meals'
+import { todoDoneDays, todoXp } from './todos'
 
 // Water: +5 XP per 250 ml (so +2 for 100 ml, +10 for 500 ml).
 export const XP = { habit: 20, per250ml: 5, journal: 10 }
@@ -29,24 +30,29 @@ function active(record = {}, note, workDays) {
 }
 
 // Quests award the XP chosen for them once they're ticked done.
-export function totalXp(history, journal, quests = [], birthdays = []) {
+export function totalXp(history, journal, quests = [], birthdays = [], todos = []) {
   const days = new Set([...Object.keys(history), ...Object.keys(journal)])
   let xp = 0
   for (const d of days) xp += dayXp(history[d], journal[d])
   for (const q of quests) if (q.done) xp += q.xp
-  return xp + wishXp(birthdays)
+  return xp + wishXp(birthdays) + todoXp(todos)
 }
 
-// Days with a focus session, a finished quest, a birthday wish or a logged spend count towards the streak too.
-function activityDays(quests, sessions, birthdays, expenses) {
-  const set = new Set([...sessions.map((s) => s.date), ...wishDays(birthdays), ...expenses.map((e) => e.date)])
+// Days with a focus session, a finished quest or to-do, a birthday wish or a logged spend count towards the streak too.
+function activityDays(quests, sessions, birthdays, expenses, todos) {
+  const set = new Set([
+    ...sessions.map((s) => s.date),
+    ...wishDays(birthdays),
+    ...expenses.map((e) => e.date),
+    ...todoDoneDays(todos),
+  ])
   for (const q of quests) if (q.done && q.doneOn) set.add(q.doneOn)
   return set
 }
 
 // Level = current day streak. Logging anything counts; a missed day resets it.
-export function level(history, journal, quests = [], sessions = [], birthdays = [], expenses = []) {
-  const workDays = activityDays(quests, sessions, birthdays, expenses)
+export function level(history, journal, quests = [], sessions = [], birthdays = [], expenses = [], todos = []) {
+  const workDays = activityDays(quests, sessions, birthdays, expenses, todos)
   const isActive = (day) => active({ ...history[day], __day: day }, journal[day], workDays)
   const today = dayKey()
   let day = isActive(today) ? today : shiftDay(today, -1)
