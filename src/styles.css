@@ -1002,6 +1002,37 @@ section:first-of-type > .bday-sec { margin-top: 0; }
 .hug-words { font-family: var(--pixel); font-size: 1.05rem; line-height: 1.4; margin: 6px 0 14px; }
 .tear-detail p { margin: 4px 0; }
 
+/* ---------- period ---------- */
+.period-page { position: relative; z-index: 1; }
+.period-grid { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) {
+  .period-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+}
+.cycle-stage { position: relative; display: flex; justify-content: center; margin: 8px 0; }
+.cycle-ring { position: relative; }
+.ring-dot { position: absolute; left: calc(50% - 9px); top: calc(50% - 9px); width: 18px; height: 18px; background: #fff; box-shadow: 0 0 0 2px var(--brown); }
+.ring-dot.period { background: #e0607e; }
+.ring-dot.predicted { background: repeating-linear-gradient(45deg, var(--pink) 0 3px, #fff 3px 6px); box-shadow: 0 0 0 2px #e0607e; }
+.ring-dot.pms { background: #d9c6ee; }
+.ring-dot.late { background: var(--latte); }
+.ring-dot.today { outline: 3px solid var(--cocoa); outline-offset: 2px; animation: today-blink 1s steps(2) infinite; }
+@keyframes today-blink { 50% { outline-color: transparent; } }
+.ring-center { position: absolute; inset: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; }
+.ring-center b { font-family: var(--pixel); font-size: 2.2rem; color: #e0607e; line-height: 1; }
+.ring-center small { font-weight: 800; font-size: .8rem; }
+.ring-center span { font-weight: 800; font-size: .85rem; color: var(--brown); margin-top: 6px; }
+.ring-legend { display: flex; justify-content: center; gap: 14px; font-size: .78rem; font-weight: 800; margin-bottom: 4px; }
+.ring-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; box-shadow: 0 0 0 2px var(--brown); }
+.ring-legend i.period { background: #e0607e; }
+.ring-legend i.predicted { background: repeating-linear-gradient(45deg, var(--pink) 0 3px, #fff 3px 6px); }
+.ring-legend i.pms { background: #d9c6ee; }
+.care-note { --edge: var(--pink-deep); position: absolute; bottom: -6px; left: 50%; translate: -50% 0; background: #fff; padding: 6px 10px; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .85rem; white-space: nowrap; z-index: 2; }
+.cycle-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.period-list { list-style: none; margin: 0; padding: 0 2px; display: flex; flex-direction: column; gap: 10px; }
+.period-item { --edge: var(--brown); background: #fff; display: flex; align-items: center; gap: 10px; padding: 6px 10px; font-weight: 800; font-size: .88rem; }
+.period-item small { margin-left: auto; color: var(--brown); font-weight: 700; }
+.period-banner { border: none; width: calc(100% - 8px); text-align: left; font-weight: 800; background: var(--pink); --edge: #e0607e; cursor: pointer; }
+
 @media (max-width: 560px) {
   .sticker-week { gap: 4px; }
   .sticker-day { margin: 4px 0; }

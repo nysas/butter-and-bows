@@ -18,10 +18,12 @@ import TodoPage from './components/TodoPage'
 import ExercisePage from './components/ExercisePage'
 import RemindersPage from './components/RemindersPage'
 import CryometerPage from './components/CryometerPage'
+import PeriodPage from './components/PeriodPage'
 import { ReminderBanner, ReminderPopup } from './components/ReminderAlerts'
 import { health, level, totalXp } from './game'
 import { waterMl } from './water'
 import { dueReminders, isDueNow, useReminderTicker } from './reminders'
+import { periodHeadsUp } from './period'
 import { PROFILE, dayKey, useStored } from './store'
 
 function Marquee() {
@@ -30,6 +32,16 @@ function Marquee() {
     <div className="marquee" aria-hidden="true">
       <span>{words}{words}</span>
     </div>
+  )
+}
+
+function PeriodBanner({ daysUntil, onOpen }) {
+  if (daysUntil == null) return null
+  const when = daysUntil === 0 ? 'expected today' : daysUntil === 1 ? 'in 1 day' : `in ${daysUntil} days`
+  return (
+    <motion.button className="bday-banner period-banner px-border" onClick={onOpen} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
+      🩸 Period {when}. Pack your kit 🎀
+    </motion.button>
   )
 }
 
@@ -43,6 +55,7 @@ export default function App() {
   const [expenses, setExpenses] = useStored('expenses', [])
   const [todos, setTodos] = useStored('todos', [])
   const [reminders, setReminders] = useStored('reminders', [])
+  const [periods, setPeriods] = useStored('periods', [])
   const [now, setNow] = useState(() => new Date())
   const [levelUp, setLevelUp] = useState(null)
   const [page, setPage] = useState(() => window.location.hash.slice(1) || 'home')
@@ -55,7 +68,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer', 'period'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -85,7 +98,9 @@ export default function App() {
   return (
     <div className="app">
       <Glitter />
-      {page === 'cryometer' ? (
+      {page === 'period' ? (
+        <PeriodPage onHome={() => go('home')} periods={periods} setPeriods={setPeriods} />
+      ) : page === 'cryometer' ? (
         <CryometerPage onHome={() => go('home')} />
       ) : page === 'reminders' ? (
         <RemindersPage onHome={() => go('home')} reminders={reminders} setReminders={setReminders} />
@@ -116,6 +131,7 @@ export default function App() {
         <>
           <Hud level={lv} xp={totalXp(history, journal, quests, birthdays, todos)} health={health(record)} />
           <ReminderBanner pending={pendingToday} setReminders={setReminders} onOpen={() => go('reminders')} />
+          <PeriodBanner daysUntil={periodHeadsUp(periods)} onOpen={() => go('period')} />
           <BirthdayBanner birthdays={birthdays} setBirthdays={setBirthdays} onOpen={() => go('birthdays')} />
           <FocusBadge onOpen={() => go('work')} />
           <StartScreen sleepy={sleepy} />

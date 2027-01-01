@@ -107,6 +107,7 @@ export const PAGES = [
   { id: 'expenses', label: 'Expenses', icon: '👛', tone: 'butter' },
   { id: 'birthdays', label: 'Birthdays', icon: '🎂', tone: 'pink' },
   { id: 'journal', label: 'Good things', icon: '💌', tone: 'latte' },
+  { id: 'period', label: 'Period', icon: '🩸', tone: 'pink' },
 ]
 
 export function LevelSelect({ onOpen }) {
