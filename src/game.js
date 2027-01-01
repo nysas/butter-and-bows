@@ -32,12 +32,13 @@ function active(record = {}, note, workDays) {
 }
 
 // Quests award the XP chosen for them once they're ticked done.
-export function totalXp(history, journal, quests = [], birthdays = [], todos = []) {
+export function totalXp(history, journal, quests = [], birthdays = [], todos = [], books = []) {
   const days = new Set([...Object.keys(history), ...Object.keys(journal)])
   let xp = 0
   for (const d of days) xp += dayXp(history[d], journal[d])
   for (const q of quests) if (q.done) xp += q.xp
-  return xp + wishXp(birthdays) + todoXp(todos)
+  // Finished books: +50 each.
+  return xp + wishXp(birthdays) + todoXp(todos) + books.filter((b) => b.status === 'done').length * 50
 }
 
 // Days with a focus session, a finished quest or to-do, a birthday wish or a logged spend count towards the streak too.

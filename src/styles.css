@@ -1072,6 +1072,48 @@ section:first-of-type > .bday-sec { margin-top: 0; }
 .sky-thumb { position: relative; display: block; width: 100%; height: 80px; overflow: hidden; box-shadow: 0 0 0 3px var(--brown); background: var(--cream); }
 .new-unlock { display: block; margin-top: 8px; font-family: var(--pixel); font-size: .9rem; color: var(--pink-deep); background: var(--butter); padding: 2px 6px; }
 
+/* ---------- reading ---------- */
+.reading-page { position: relative; z-index: 1; }
+.reading-grid { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) {
+  .reading-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+  .bookshelf { grid-column: 1 / -1; }
+}
+.nook { --edge: var(--brown); position: relative; height: 200px; overflow: hidden; background: linear-gradient(180deg, #f3dcc4 0 70%, #c99a76 70%); }
+.nook-window { position: absolute; top: 16px; left: 18px; width: 70px; height: 64px; background: linear-gradient(#5b4a6e, #8c6f86); box-shadow: 0 0 0 5px var(--cream), 0 0 0 8px var(--brown); }
+.nook-window::after { content: '✦    ✦\A   ✦'; white-space: pre; position: absolute; top: 10px; left: 10px; color: #fff; font-size: .7rem; animation: twinkle 1.6s steps(2) infinite; }
+.nook-lamp { position: absolute; top: 18px; right: 26px; width: 34px; height: 22px; background: var(--butter); box-shadow: 0 0 0 3px var(--brown), 0 0 40px 18px rgba(251, 234, 168, .55); }
+.nook-shelf { position: absolute; top: 96px; right: 14px; display: flex; gap: 3px; align-items: flex-end; padding-bottom: 4px; border-bottom: 5px solid var(--brown); }
+.nook-shelf i { width: 9px; height: 22px; background: var(--pink); box-shadow: 0 0 0 2px var(--brown); }
+.nook-shelf i:nth-child(2) { height: 18px; background: var(--blue); }
+.nook-shelf i:nth-child(3) { height: 24px; background: var(--butter); }
+.nook-shelf i:nth-child(4) { height: 16px; background: var(--latte); }
+.nook-chair { position: absolute; bottom: 14px; left: calc(50% - 70px); width: 140px; height: 56px; background: var(--pink-deep); box-shadow: 0 0 0 5px var(--brown); border-radius: 18px 18px 4px 4px; }
+.nook-girl { position: absolute; bottom: 44px; left: calc(50% - 32px); z-index: 1; }
+.nook-girl .sprite { animation: hop 2.4s steps(2) infinite; }
+.nook-book { position: absolute; bottom: 70px; left: calc(50% - 16px); width: 32px; height: 16px; background: #fff; box-shadow: 0 0 0 3px var(--brown); z-index: 2; }
+.nook.reading .nook-book { animation: page-flip 1.2s steps(2) infinite; }
+@keyframes page-flip { 50% { transform: scaleX(-1); background: var(--cream); } }
+.nook-cat { position: absolute; bottom: 14px; right: 18px; z-index: 1; }
+.book-cover { flex: 0 0 auto; width: 46px; height: 62px; display: grid; place-items: center; font-size: 1.3rem; box-shadow: 0 0 0 3px var(--brown); }
+.book-cover.big { width: 64px; height: 86px; font-size: 1.8rem; }
+.cover-colors { display: flex; gap: 8px; flex-wrap: wrap; }
+.cover-colors button { width: 28px; height: 28px; border: none; box-shadow: 0 0 0 3px var(--brown); }
+.cover-colors button.on { outline: 3px solid var(--pink-deep); outline-offset: 3px; }
+.reading-list { list-style: none; margin: 0; padding: 0 2px; display: flex; flex-direction: column; gap: 14px; }
+.reading-item { --edge: var(--brown); position: relative; background: #fff; display: flex; gap: 12px; padding: 10px; }
+.reading-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.reading-main b { overflow-wrap: anywhere; }
+.reading-main small { font-size: .78rem; font-weight: 700; color: var(--brown); }
+.reading-bar { width: 100%; margin: 4px 0; }
+.reading-actions { display: flex; flex-wrap: wrap; gap: 2px; }
+.finish-chip { background: var(--butter); }
+.read-bars { height: 110px; }
+.read-bars i { background: repeating-linear-gradient(0deg, var(--pink-deep) 0 6px, var(--pink) 6px 8px); }
+.spines { display: flex; align-items: flex-end; gap: 6px; min-height: 140px; padding: 0 10px; flex-wrap: nowrap; overflow-x: auto; }
+.spine { flex: 0 0 34px; border: none; box-shadow: 0 0 0 3px var(--brown); writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; padding: 6px 0; font-family: var(--pixel); font-size: .72rem; overflow: hidden; }
+.spine span { max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 @media (max-width: 560px) {
   .sticker-week { gap: 4px; }
   .sticker-day { margin: 4px 0; }
