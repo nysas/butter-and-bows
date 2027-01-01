@@ -17,6 +17,7 @@ import MealsPage from './components/MealsPage'
 import TodoPage from './components/TodoPage'
 import ExercisePage from './components/ExercisePage'
 import RemindersPage from './components/RemindersPage'
+import CryometerPage from './components/CryometerPage'
 import { ReminderBanner, ReminderPopup } from './components/ReminderAlerts'
 import { health, level, totalXp } from './game'
 import { waterMl } from './water'
@@ -54,7 +55,7 @@ export default function App() {
 
   // Pages that exist so far; the rest show "coming soon".
   function go(id) {
-    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders'].includes(id)) return false
+    if (!['home', 'work', 'water', 'birthdays', 'skincare', 'expenses', 'meals', 'todo', 'exercise', 'reminders', 'cryometer'].includes(id)) return false
     window.location.hash = id === 'home' ? '' : id
     window.scrollTo(0, 0)
     return true
@@ -84,7 +85,9 @@ export default function App() {
   return (
     <div className="app">
       <Glitter />
-      {page === 'reminders' ? (
+      {page === 'cryometer' ? (
+        <CryometerPage onHome={() => go('home')} />
+      ) : page === 'reminders' ? (
         <RemindersPage onHome={() => go('home')} reminders={reminders} setReminders={setReminders} />
       ) : page === 'exercise' ? (
         <ExercisePage onHome={() => go('home')} history={history} setHistory={setHistory} />

@@ -972,6 +972,36 @@ section:first-of-type > .bday-sec { margin-top: 0; }
 .banner-link { border: none; background: none; padding: 0; text-align: left; font-size: .9rem; }
 .banner-link small { font-weight: 700; color: var(--brown); }
 
+/* ---------- cryometer ---------- */
+.cry-page { position: relative; z-index: 1; }
+.cry-grid { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) {
+  .cry-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+}
+.tear-stage { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+.tear-lid { width: 214px; height: 18px; background: var(--pink); box-shadow: 0 0 0 4px var(--brown); position: relative; z-index: 1; margin-bottom: -2px; }
+.tear-jar { --edge: var(--brown); position: relative; width: 196px; height: 250px; background: rgba(255, 255, 255, .75); overflow: hidden; }
+.tear-jar::after { content: ''; position: absolute; top: 14px; left: 12px; width: 10px; height: 60%; background: rgba(255, 255, 255, .8); pointer-events: none; }
+.tear-drop {
+  position: absolute; border: none; padding: 0; cursor: pointer;
+  clip-path: polygon(50% 0, 70% 30%, 100% 60%, 100% 85%, 80% 100%, 20% 100%, 0 85%, 0 60%, 30% 30%);
+}
+.tear-drop:hover { filter: brightness(1.1); }
+.tear-drop.big { position: static; display: block; width: 40px; height: 52px; margin: 0 auto 8px; cursor: default; }
+.tear-caption { text-align: center; font-weight: 800; margin: 14px 0 6px; }
+.tear-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: .78rem; font-weight: 800; }
+.tear-legend i { display: inline-block; width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; }
+.cry-chips { display: flex; flex-wrap: wrap; gap: 2px; margin: 4px 0 12px; }
+.cry-note { width: 100%; border: 3px dashed var(--pink-deep); background: #fff; padding: 9px 10px; font: inherit; font-weight: 700; color: inherit; }
+.hug-modal { text-align: center; }
+.hug-scene { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; margin: 10px 0 8px; }
+.hug-scene .sprite { animation: hop 1s steps(2) infinite; }
+.hug-pet { margin-left: -14px; }
+.hug-pet .sprite { animation: jump .5s steps(2) infinite; }
+.hug-hearts { position: absolute; top: -10px; left: 0; right: 0; animation: twinkle 1s steps(2) infinite; }
+.hug-words { font-family: var(--pixel); font-size: 1.05rem; line-height: 1.4; margin: 6px 0 14px; }
+.tear-detail p { margin: 4px 0; }
+
 @media (max-width: 560px) {
   .sticker-week { gap: 4px; }
   .sticker-day { margin: 4px 0; }
