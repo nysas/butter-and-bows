@@ -878,7 +878,62 @@ section:first-of-type > .bday-sec { margin-top: 0; }
 .todo-name { font-weight: 800; font-size: .92rem; overflow-wrap: anywhere; }
 .todo .px-check-btn.on { animation: hop .3s steps(2) 2; }
 
+/* ---------- exercise ---------- */
+.exercise-page { position: relative; z-index: 1; }
+.exercise-grid { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) {
+  .exercise-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+.gym-scene { --edge: var(--brown); position: relative; height: 190px; overflow: hidden; background: linear-gradient(180deg, #cfe4f7, #fdf2f6); }
+.gym-cloud { position: absolute; width: 44px; height: 11px; background: #fff; box-shadow: 8px -8px 0 0 #fff, 22px -8px 0 0 #fff, 30px 0 0 0 #fff; animation: gym-cloud 6s linear infinite; }
+@keyframes gym-cloud { from { left: 110%; } to { left: -70px; } }
+.act-run .gym-cloud { animation-duration: 2.5s; }
+.act-yoga .gym-cloud, .act-pilates .gym-cloud, .act-dance .gym-cloud { animation-duration: 14s; }
+.gym-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; border-top: 4px solid var(--brown); background: repeating-linear-gradient(90deg, #e0a58a 0 16px, #f2c0a8 16px 32px); }
+.act-walk .gym-ground { animation: track 1s linear infinite; }
+.act-run .gym-ground { animation: track .35s linear infinite; }
+@keyframes track { to { background-position: -32px 0; } }
+.act-yoga .gym-ground, .act-pilates .gym-ground { background: repeating-linear-gradient(90deg, #b5d98e 0 8px, var(--grass) 8px 16px); }
+.act-dance .gym-ground { background: repeating-linear-gradient(90deg, var(--pink) 0 24px, var(--butter) 24px 48px, var(--blue) 48px 72px); animation: disco-floor 1s steps(3) infinite; }
+@keyframes disco-floor { to { background-position: 72px 0; } }
+.gym-girl { position: absolute; left: 50%; bottom: 34px; translate: -50% 0; z-index: 1; }
+.act-walk .gym-girl .sprite { animation: hop .5s steps(2) infinite; }
+.act-run .gym-girl .sprite { animation: run-bounce .22s steps(2) infinite; }
+@keyframes run-bounce { 50% { transform: translateY(-8px) rotate(4deg); } }
+.act-yoga .gym-girl .sprite { animation: yoga 3s steps(3) infinite; transform-origin: bottom center; }
+@keyframes yoga { 0%, 100% { transform: rotate(0); } 33% { transform: rotate(-10deg); } 66% { transform: rotate(10deg); } }
+.act-pilates .gym-girl .sprite { animation: pilates 1.6s steps(2) infinite; transform-origin: bottom center; }
+@keyframes pilates { 50% { transform: scaleY(.82) scaleX(1.08); } }
+.act-dance .gym-girl .sprite { animation: dance .4s steps(2) infinite; }
+.mat { position: absolute; bottom: 34px; left: 50%; translate: -50% 0; width: 120px; height: 8px; background: var(--pink-deep); box-shadow: 0 0 0 3px var(--brown); }
+.disco { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-family: var(--pixel); font-size: 1.4rem; color: var(--pink-deep); animation: twinkle .5s steps(2) infinite; }
+.week-stars { display: flex; justify-content: center; gap: 12px; font-size: 2rem; margin-top: 14px; }
+.week-stars span:not(.on) { filter: grayscale(1); opacity: .3; }
+.stars-caption { text-align: center; font-weight: 800; margin: 6px 0 4px; }
+.log-row { position: relative; }
+.log-row .xp-pop { top: -14px; right: 20%; }
+
+.sticker-hint { margin: -4px 0 12px; font-size: .78rem; font-weight: 700; color: var(--brown); }
+.sticker-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.sticker-day { --edge: var(--brown); position: relative; background: #fff; min-height: 108px; display: flex; flex-direction: column; align-items: center; padding: 6px 2px 26px; margin: 4px 2px; }
+.sticker-day.on { background: var(--cream); }
+.sticker-day.today { --edge: var(--pink-deep); }
+.sticker-day.future { opacity: .45; }
+.sd-name { font-family: var(--pixel); font-size: .85rem; }
+.sticker-day.today .sd-name { background: var(--pink-deep); color: #fff; padding: 0 5px; }
+.sd-stickers { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 4px; }
+.sticker { border: none; background: var(--butter); font-size: 1.2rem; padding: 2px 4px; display: flex; flex-direction: column; align-items: center; line-height: 1.1; box-shadow: 0 0 0 2px var(--butter-deep); }
+.sticker small { font-family: var(--pixel); font-size: .62rem; }
+.sd-add { position: absolute; bottom: 4px; left: 50%; translate: -50% 0; border: none; width: 22px; height: 20px; background: var(--pink-deep); color: #fff; font-family: var(--pixel); padding: 0; }
+.sticker-month-title { font-family: var(--pixel); font-weight: 700; margin: 18px 0 8px; }
+.sticker-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; max-width: 320px; }
+.sticker-month i { aspect-ratio: 1; display: grid; place-items: center; font-style: normal; font-family: var(--pixel); font-size: .72rem; color: var(--brown); background: #fff; box-shadow: 0 0 0 2px rgba(139, 94, 60, .2); }
+.sticker-month i.on { background: var(--pink); box-shadow: 0 0 0 2px var(--pink-deep); font-size: .95rem; }
+.sticker-month i.today { outline: 3px solid var(--brown); outline-offset: 1px; }
+
 @media (max-width: 560px) {
+  .sticker-week { gap: 4px; }
+  .sticker-day { margin: 4px 0; }
   .start { height: 430px; }
   .px-pond { width: 76%; bottom: 100px; height: 70px; }
   .good-body { flex-direction: column; }

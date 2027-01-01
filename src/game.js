@@ -3,15 +3,17 @@ import { waterMl } from './water'
 import { wishDays, wishXp } from './birthdays'
 import { MEAL_XP, filledSlots } from './meals'
 import { todoDoneDays, todoXp } from './todos'
+import { workoutCount } from './exercise'
 
 // Water: +5 XP per 250 ml (so +2 for 100 ml, +10 for 500 ml).
 export const XP = { habit: 20, per250ml: 5, journal: 10 }
 const CHECK_HABITS = ['skinAM', 'skinPM', 'reading', 'exercise']
 
+// Exercise earns XP per workout; the other daily habits once each.
 function dayXp(record = {}, note) {
-  const ticked = CHECK_HABITS.filter((id) => record[id]).length
+  const ticked = CHECK_HABITS.filter((id) => id !== 'exercise' && record[id]).length
   return (
-    ticked * XP.habit +
+    (ticked + workoutCount(record)) * XP.habit +
     Math.round((waterMl(record) / 250) * XP.per250ml) +
     (note?.text ? XP.journal : 0) +
     filledSlots(record) * MEAL_XP
