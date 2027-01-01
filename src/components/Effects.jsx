@@ -1,17 +1,16 @@
 import { useMemo } from 'react'
 
-// Twinkling glitter scattered over the whole page.
-export function Glitter({ count = 38 }) {
+// Twinkling pixel sparkles scattered over the whole page.
+export function Glitter({ count = 30 }) {
   const dots = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
         top: Math.random() * 100,
-        size: 4 + Math.random() * 9,
-        delay: Math.random() * 6,
-        duration: 2.5 + Math.random() * 3,
-        hue: ['#f7b8c8', '#fbe7a1', '#bcd9f2', '#fff', '#e7c6a8'][i % 5],
+        size: [4, 6, 8][i % 3],
+        delay: Math.random() * 4,
+        color: ['#ffffff', '#fbeaa8', '#ee8aa5', '#cfe4f7'][i % 4],
       })),
     [count],
   )
@@ -20,44 +19,45 @@ export function Glitter({ count = 38 }) {
       {dots.map((d) => (
         <span
           key={d.id}
-          style={{
-            left: `${d.left}%`,
-            top: `${d.top}%`,
-            width: d.size,
-            height: d.size,
-            background: d.hue,
-            animationDelay: `${d.delay}s`,
-            animationDuration: `${d.duration}s`,
-          }}
+          style={{ left: `${d.left}%`, top: `${d.top}%`, width: d.size, height: d.size, color: d.color, animationDelay: `${d.delay}s` }}
         />
       ))}
     </div>
   )
 }
 
-// One-shot burst of hearts and sparkles. Re-mount (change `key`) to replay.
-export function Burst({ symbols = ['💖', '✨', '🎀', '⭐'] }) {
-  const bits = useMemo(
+// Floating "+20 XP". Re-mount (change `key`) to replay.
+export function XpPop({ amount }) {
+  return <span className="xp-pop" aria-hidden="true">+{amount} XP</span>
+}
+
+// Pixel fireworks: square sparks flying out from a point.
+export function Fireworks() {
+  const sparks = useMemo(
     () =>
-      Array.from({ length: 14 }, (_, i) => {
-        const angle = (i / 14) * Math.PI * 2 + Math.random() * 0.4
-        const dist = 40 + Math.random() * 40
+      Array.from({ length: 36 }, (_, i) => {
+        const burst = i % 3
+        const angle = (i / 12) * Math.PI * 2
+        const dist = 60 + Math.random() * 50
         return {
           id: i,
+          left: [25, 50, 75][burst],
+          top: [30, 20, 34][burst],
           x: Math.cos(angle) * dist,
-          y: Math.sin(angle) * dist - 20,
-          rot: Math.random() * 180 - 90,
-          s: symbols[i % symbols.length],
+          y: Math.sin(angle) * dist,
+          color: ['#ee8aa5', '#fbeaa8', '#7fb2e0', '#ffffff'][i % 4],
+          delay: burst * 0.25,
         }
       }),
-    [symbols],
+    [],
   )
   return (
-    <div className="burst" aria-hidden="true">
-      {bits.map((b) => (
-        <span key={b.id} style={{ '--x': `${b.x}px`, '--y': `${b.y}px`, '--r': `${b.rot}deg` }}>
-          {b.s}
-        </span>
+    <div className="fireworks" aria-hidden="true">
+      {sparks.map((s) => (
+        <span
+          key={s.id}
+          style={{ left: `${s.left}%`, top: `${s.top}%`, background: s.color, '--x': `${s.x}px`, '--y': `${s.y}px`, animationDelay: `${s.delay}s` }}
+        />
       ))}
     </div>
   )

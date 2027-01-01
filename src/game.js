@@ -1,0 +1,54 @@
+import { PROFILE, dayKey, shiftDay } from './store'
+
+export const XP = { habit: 20, glass: 5, journal: 10 }
+const CHECK_HABITS = ['skinAM', 'skinPM', 'reading', 'exercise']
+
+function dayXp(record = {}, note) {
+  const ticked = CHECK_HABITS.filter((id) => record[id]).length
+  return ticked * XP.habit + (record.water || 0) * XP.glass + (note?.text ? XP.journal : 0)
+}
+
+function active(record = {}, note, workDays) {
+  return (
+    (record.water || 0) > 0 ||
+    CHECK_HABITS.some((id) => record[id]) ||
+    Boolean(note?.text) ||
+    workDays.has(record.__day)
+  )
+}
+
+// Quests award the XP chosen for them once they're ticked done.
+export function totalXp(history, journal, quests = []) {
+  const days = new Set([...Object.keys(history), ...Object.keys(journal)])
+  let xp = 0
+  for (const d of days) xp += dayXp(history[d], journal[d])
+  for (const q of quests) if (q.done) xp += q.xp
+  return xp
+}
+
+// Days with a focus session or a finished quest count towards the streak too.
+function workDaySet(quests, sessions) {
+  const set = new Set(sessions.map((s) => s.date))
+  for (const q of quests) if (q.done && q.doneOn) set.add(q.doneOn)
+  return set
+}
+
+// Level = current day streak. Logging anything counts; a missed day resets it.
+export function level(history, journal, quests = [], sessions = []) {
+  const workDays = workDaySet(quests, sessions)
+  const isActive = (day) => active({ ...history[day], __day: day }, journal[day], workDays)
+  const today = dayKey()
+  let day = isActive(today) ? today : shiftDay(today, -1)
+  let n = 0
+  while (isActive(day)) {
+    n += 1
+    day = shiftDay(day, -1)
+  }
+  return n
+}
+
+// Today's self-care: water 40%, skincare AM 20%, skincare PM 20%, exercise 20%.
+export function health(record = {}) {
+  const water = Math.min((record.water || 0) / PROFILE.waterGoal, 1)
+  return Math.round(water * 40 + (record.skinAM ? 20 : 0) + (record.skinPM ? 20 : 0) + (record.exercise ? 20 : 0))
+}

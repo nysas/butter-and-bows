@@ -1,32 +1,103 @@
-import { Glitter } from './components/Effects'
-import GreetingScene from './components/GreetingScene'
-import PetCompanion from './components/PetCompanion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Fireworks, Glitter } from './components/Effects'
+import Hud from './components/Hud'
+import StartScreen from './components/StartScreen'
 import HabitCards, { HABITS, isDone } from './components/HabitCards'
 import GoodThing from './components/GoodThing'
-import BubbleGrid from './components/BubbleGrid'
-import { dayKey, useStored } from './store'
+import { LevelSelect, PetsCorner, Stats } from './components/HomeWindows'
+import WorkPage from './components/Work'
+import { health, level, totalXp } from './game'
+import { PROFILE, dayKey, useStored } from './store'
+
+function Marquee() {
+  const words = Array.from({ length: 12 }, () => `${PROFILE.word.toUpperCase()} ★ TODAY ★ `).join('')
+  return (
+    <div className="marquee" aria-hidden="true">
+      <span>{words}{words}</span>
+    </div>
+  )
+}
 
 export default function App() {
   const [history, setHistory] = useStored('habits', {})
+  const [journal, setJournal] = useStored('goodThings', {})
+  const [celebrated, setCelebrated] = useStored('celebratedLevel', 0)
+  const [quests, setQuests] = useStored('quests', [])
+  const [sessions, setSessions] = useStored('sessions', [])
+  const [levelUp, setLevelUp] = useState(null)
+  const [page, setPage] = useState(() => window.location.hash.slice(1) || 'home')
+
+  useEffect(() => {
+    const onHash = () => setPage(window.location.hash.slice(1) || 'home')
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // Pages that exist so far; the rest show "coming soon".
+  function go(id) {
+    if (id !== 'home' && id !== 'work') return false
+    window.location.hash = id === 'home' ? '' : id
+    window.scrollTo(0, 0)
+    return true
+  }
+
   const record = history[dayKey()] || {}
   const progress = HABITS.filter((h) => isDone(h, record)).length / HABITS.length
+  const lv = level(history, journal, quests, sessions)
+  const hour = new Date().getHours()
+  const sleepy = hour >= 22 || hour < 6
+
+  useEffect(() => {
+    if (lv > celebrated) setLevelUp(lv)
+    if (lv !== celebrated) setCelebrated(lv)
+  }, [lv, celebrated, setCelebrated])
+
+  useEffect(() => {
+    if (!levelUp) return
+    const t = setTimeout(() => setLevelUp(null), 3200)
+    return () => clearTimeout(t)
+  }, [levelUp])
 
   return (
     <div className="app">
-      <div className="blobs" aria-hidden="true"><i /><i /><i /><i /></div>
       <Glitter />
-      <header className="brand">
-        <img src="/bow.svg" alt="" className="brand-bow" />
-        <span className="brand-name">Butter <span className="amp">&amp;</span> Bows</span>
-        <span className="leopard-ribbon" aria-hidden="true" />
-      </header>
-      <main className="home-grid">
-        <GreetingScene />
-        <PetCompanion progress={progress} water={record.water || 0} />
-        <HabitCards history={history} setHistory={setHistory} />
-        <GoodThing />
-        <BubbleGrid />
-      </main>
+      {page === 'work' ? (
+        <WorkPage
+          onHome={() => go('home')}
+          setHistory={setHistory}
+          quests={quests}
+          setQuests={setQuests}
+          sessions={sessions}
+          setSessions={setSessions}
+        />
+      ) : (
+        <>
+          <Hud level={lv} xp={totalXp(history, journal, quests)} health={health(record)} />
+          <StartScreen sleepy={sleepy} />
+          <Marquee />
+          <main className="home-grid">
+            <HabitCards history={history} setHistory={setHistory} />
+            <Stats water={record.water || 0} />
+            <GoodThing journal={journal} setJournal={setJournal} />
+            <PetsCorner progress={progress} sleepy={sleepy} />
+            <LevelSelect onOpen={go} />
+          </main>
+        </>
+      )}
+
+      <AnimatePresence>
+        {levelUp && (
+          <motion.div className="level-up" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLevelUp(null)}>
+            <Fireworks />
+            <motion.div className="level-up-card px-border" initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 12 }}>
+              <p>LEVEL UP!</p>
+              <b>LV {String(levelUp).padStart(2, '0')}</b>
+              <span>{levelUp === 1 ? 'day 1 of your streak. slayy 💅' : `${levelUp} days in a row. slayy 💅`}</span>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -42,4 +42,5 @@ export const PROFILE = {
   name: 'Nysa',
   waterGoal: 8,
   currency: '₹',
+  word: 'slayy',
 }
